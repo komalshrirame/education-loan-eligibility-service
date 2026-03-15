@@ -20,6 +20,8 @@ public class EducationDetails {
     private String universityName;
     private Boolean admissionConfirmed;
     private Integer expectedGraduationYear;
+    private Double academicPercentage;
+    private String admissionReferenceNumber;
 
     @Enumerated(EnumType.STRING)
     private CollegeCategory collegeCategory;
