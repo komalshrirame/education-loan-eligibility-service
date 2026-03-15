@@ -1,10 +1,7 @@
 package com.bank.loan.eligibility_service.entity;
-
-import com.bank.loan.eligibility_service.enums.CollegeCategory;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -18,8 +15,8 @@ import java.util.UUID;
 public class LoanEligibility {
 
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
 
     @Embedded
     private StudentDetails studentDetails;
@@ -36,7 +33,9 @@ public class LoanEligibility {
     @Embedded
     private DecisionDetails decisionDetails;
 
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private String createdBy;
+    private LocalDateTime createdAt;    //audit fields
+    private LocalDateTime updatedAt;    //audit fields
+    private String createdBy;           //audit field
+
+
 }

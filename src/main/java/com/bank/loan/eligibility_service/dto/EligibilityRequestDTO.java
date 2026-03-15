@@ -1,38 +1,31 @@
 package com.bank.loan.eligibility_service.dto;
 
-import com.bank.loan.eligibility_service.enums.CollegeCategory;
+import com.bank.loan.eligibility_service.entity.CoApplicantDetails;
+import com.bank.loan.eligibility_service.entity.EducationDetails;
+import com.bank.loan.eligibility_service.entity.FinancialDetails;
+import com.bank.loan.eligibility_service.entity.StudentDetails;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
 public class EligibilityRequestDTO {
 
- @NotBlank(message = "student name is required")
-private String studentName;
+ @NotNull(message = "student deatils are required")
+ @Valid
+ private StudentDetails studentDetails;
 
- @NotNull
- @Max(value = 900)
- @Min(value = 300)
-private Integer creditScore;
+ @NotNull(message = "Education details are required")
+ @Valid
+ private EducationDetails educationDetails;
 
- @NotNull
- @Positive
-private Double annualIncome;
+ @NotNull(message = "financial details are required")
+ @Valid
+ private FinancialDetails financialDetails;
 
- @NotNull
- @Positive
-private Double requestedAmount;
+ @Valid
+ private CoApplicantDetails coApplicantDetails;
 
- @NotNull
- @Positive
-private Double courseFees;
-
- @NotNull
-private Boolean coApplicantPresent;
-
- @NotNull
-private Boolean courseApproved;
-
- private CollegeCategory collegeCategory;
 
 }
+

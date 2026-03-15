@@ -18,6 +18,5 @@ public class FinancialDetails {
     private Double existingEMI;
     private Double foir;
     private Double ltvRatio;
-    private Double interestRateOffered;
     private Double maxEligibleAmount;
 }
